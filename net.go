@@ -1,4 +1,4 @@
-package waraft
+package main
 
 import (
 	"bufio"

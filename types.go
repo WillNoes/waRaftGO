@@ -12,7 +12,7 @@
 // membership changes, leader handover, pre-vote, check-quorum, leader read
 // leases, commit batching with high/low priority queues and back-pressure,
 // and snapshot catch-up for lagging followers.
-package waraft
+package main
 
 import (
 	"fmt"
