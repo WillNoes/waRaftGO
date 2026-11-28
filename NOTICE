@@ -1,0 +1,7 @@
+waraft-go
+A Go port of WARaft (https://github.com/WhatsApp/waraft).
+
+WARaft is Copyright (c) Meta Platforms, Inc. and affiliates, and is licensed
+under the Apache License, Version 2.0. This project is a derivative work: it
+re-implements WARaft's design and protocol in Go. It is not affiliated with
+or endorsed by Meta or WhatsApp. See LICENSE for the license terms.
