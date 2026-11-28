@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
+	"path/filepath"
 	"sync"
 	"testing"
 	"time"
@@ -31,6 +32,7 @@ type cluster struct {
 	parts map[string]*Partition
 	mu    sync.Mutex
 	tune  func(*Options)
+	base  string
 }
 
 func node(i int) string       { return fmt.Sprintf("n%d", i) }
@@ -45,6 +47,9 @@ func idents(ns ...string) []Identity {
 
 func newCluster(t *testing.T, tune func(*Options)) *cluster {
 	c := &cluster{t: t, net: NewLocalNetwork(), dirs: map[string]string{}, parts: map[string]*Partition{}, tune: tune}
+	// Create the base directory before registering stopAll: cleanups run in
+	// reverse order, so replicas stop before their directories are removed.
+	c.base = t.TempDir()
 	t.Cleanup(c.stopAll)
 	return c
 }
@@ -54,7 +59,7 @@ func (c *cluster) start(n string) *Partition {
 	c.mu.Lock()
 	dir, ok := c.dirs[n]
 	if !ok {
-		dir = c.t.TempDir()
+		dir = filepath.Join(c.base, n)
 		c.dirs[n] = dir
 	}
 	c.mu.Unlock()
