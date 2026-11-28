@@ -1,4 +1,4 @@
-package main
+package waraft
 
 // Labeler assigns labels to log entries. Labels are chained: each new
 // labeled entry's label is computed from the previous one (for example a

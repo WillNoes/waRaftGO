@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	waraft "github.com/WillNoes/waraft-go"
+	waraft "github.com/WillNoes/waRaftGO"
 )
 
 var id = waraft.PartitionID{Application: "kvstore", Table: "kv", Partition: 1}
